@@ -1,0 +1,88 @@
+NEOVERSE: AI CITY SURVIVAL SYSTEM
+
+
+First-Time Use:
+1. The program will ask for a username and password.
+2. Enter one of the sample credentials listed in Section 2.
+3. Use the numbered menu to interact with the city system.
+4. Choose 9 to save logs, or 0 to exit.
+   Logs are saved automatically on exit.
+
+2. SAMPLE LOGIN CREDENTIALS
+
+   Username   |   Password   |   Clearance Level
+
+   admin      |   admin123   |   High
+   tech       |   tech123    |   Medium
+
+3. EXPLANATION OF CONTAINERS USED
+
+Container                  | Where Used                | Why Chosen
+
+vector<Engineer>           | Engineer login details    | Fast linear search, small fixed size.
+vector<SensorReading>      | Daily sensor readings     | O(1) random access, ideal for sorting.
+list<CityLog>              | Historical city logs      | Unlimited growth, fast insertion.
+queue<Event>               | Incoming city events      | FIFO - events processed in arrival order.
+stack<Emergency>           | Emergency overrides       | LIFO - most recent emergency resolved first.
+vector<CityComponent*>     | City subsystems           | Enables polymorphism via base pointers.
+vector<Event>              | Processed events          | Used for statistics and reports.
+map<string, int>           | Event type counts         | Auto-groups and counts by key.
+
+4. BIG-O DECISIONS
+
+
+Operation                | Container/Algorithm | Complexity  | Justification
+
+Login search             | vector + find       | O(n)        | Linear search fine for small data.
+                                                             Binary search O(log n) needs sorted data.
+Access sensor by index   | vector              | O(1)        | Contiguous memory, random access.
+Insert log entry         | list                | O(1)        | Linked list inserts at end in constant time.
+Process next event       | queue               | O(1)        | push() and pop() are constant time.
+Resolve emergency        | stack               | O(1)        | push() and pop() are constant time.
+Sort sensor data         | sort                | O(n log n)  | STL introsort is efficient for general use.
+Find min / max sensor    | min/max_element     | O(n)        | Single linear pass required.
+Count critical readings  | count_if            | O(n)        | Every element checked once.
+Average response time    | accumulate          | O(n)        | Sums all events in one linear pass.
+Find most common event   | map + max_element   | O(n log n)  | Map insertion O(n log n), max is O(n).
+
+5. FEATURES IMPLEMENTED
+
+ Login System: Validates username and password using vector and find_if.
+ City Data Management: Add, view, and analyse sensor readings using vector.
+ Historical Logs: Stored in a list and saved to city_logs.txt.
+ Event Processing: FIFO queue for normal events; LIFO stack for emergencies.
+ OOP Architecture: CityComponent base class with four derived classes
+  (PowerSystem, TransportSystem, HealthSystem, SecuritySystem) that
+  demonstrate inheritance and polymorphism.
+ STL Algorithms: Uses sort, find, min_element, max_element, count_if,
+  and accumulate.
+ Reports: Total events processed, most common event type, average
+  response time.
+ File Handling: Logs are saved to and loaded from city_logs.txt.
+
+6. FILE STRUCTURE
+
+NeoVerse/
+   
+    main.cpp          Complete source code
+    README.txt        This user guide
+    city_logs.txt     Auto-generated log file (created after first run)
+    NeoVerse.exe      Compiled executable (after building)
+
+7. MENU REFERENCE
+
+Option  Action
+
+  1     Add a new sensor reading
+  2     View all sensor readings
+  3     Sort and analyse sensors (min, max, critical count)
+  4     Add a new event to the queue
+  5     Process the next event (FIFO)
+  6     Add an emergency override
+  7     Resolve the most recent emergency (LIFO)
+  8     Show system reports
+  9     Save logs to file
+  0     Exit the program
+
+
+END OF README
