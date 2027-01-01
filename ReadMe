@@ -20,7 +20,7 @@ First-Time Use:
 Container                  | Where Used                | Why Chosen
 
 vector<Engineer>           | Engineer login details    | Fast linear search, small fixed size.
-vector<SensorReading>      | Daily sensor readings     | O(1) random access, ideal for sorting.
+vector<SensorReading>      | Daily sensor readings     | random access, ideal for sorting.
 list<CityLog>              | Historical city logs      | Unlimited growth, fast insertion.
 queue<Event>               | Incoming city events      | FIFO - events processed in arrival order.
 stack<Emergency>           | Emergency overrides       | LIFO - most recent emergency resolved first.
@@ -31,19 +31,19 @@ map<string, int>           | Event type counts         | Auto-groups and counts 
 4. BIG-O DECISIONS
 
 
-Operation                | Container/Algorithm | Complexity  | Justification
+Operation                | Container/Algorithm 
 
-Login search             | vector + find       | O(n)        | Linear search fine for small data.
-                                                             Binary search O(log n) needs sorted data.
-Access sensor by index   | vector              | O(1)        | Contiguous memory, random access.
-Insert log entry         | list                | O(1)        | Linked list inserts at end in constant time.
-Process next event       | queue               | O(1)        | push() and pop() are constant time.
-Resolve emergency        | stack               | O(1)        | push() and pop() are constant time.
-Sort sensor data         | sort                | O(n log n)  | STL introsort is efficient for general use.
-Find min / max sensor    | min/max_element     | O(n)        | Single linear pass required.
-Count critical readings  | count_if            | O(n)        | Every element checked once.
-Average response time    | accumulate          | O(n)        | Sums all events in one linear pass.
-Find most common event   | map + max_element   | O(n log n)  | Map insertion O(n log n), max is O(n).
+Login search             | vector + find      
+                                                       
+Access sensor by index   | vector            
+Insert log entry         | list               
+Process next event       | queue            
+Resolve emergency        | stack             
+Sort sensor data         | sort                
+Find min / max sensor    | min/max_element     
+Count critical readings  | count_if            
+Average response time    | accumulate          
+Find most common event   | map + max_element   
 
 5. FEATURES IMPLEMENTED
 
@@ -60,16 +60,6 @@ Find most common event   | map + max_element   | O(n log n)  | Map insertion O(n
   response time.
  File Handling: Logs are saved to and loaded from city_logs.txt.
 
-6. FILE STRUCTURE
-
-NeoVerse/
-   
-    main.cpp          Complete source code
-    README.txt        This user guide
-    city_logs.txt     Auto-generated log file (created after first run)
-    NeoVerse.exe      Compiled executable (after building)
-
-7. MENU REFERENCE
 
 Option  Action
 
